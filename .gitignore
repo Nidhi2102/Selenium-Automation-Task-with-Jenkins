@@ -1,0 +1,8 @@
+# Ignore compiled Java files
+*.class
+
+# Ignore the heavy libraries (optional, but recommended)
+libs/
+
+# Ignore Jenkins temporary files
+*.log

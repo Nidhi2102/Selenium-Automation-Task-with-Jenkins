@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIT | Student Feedback Form</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Internal CSS: Specific layout overrides for the feedback form */
+        body {
+            background: linear-gradient(135deg, #8e1a1a 0%, #003366 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .feedback-textarea {
+            width: 100%;
+            border: none;
+            border-bottom: 2px solid #eee;
+            padding: 10px 5px;
+            font-family: inherit;
+            resize: none;
+            outline: none;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .feedback-textarea:focus {
+            border-bottom: 2px solid #8e1a1a;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn-reset {
+            flex: 1;
+            padding: 14px;
+            background: #f4f4f4;
+            color: #333;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-reset:hover {
+            background: #e2e2e2;
+        }
+
+        .btn-register {
+            flex: 2;
+        }
+    </style>
+</head>
+<body>
+
+<div class="main-container">
+    <div class="side-banner">
+        <div class="logo-circle">SIT</div>
+        <h1>Symbiosis</h1>
+        <p>Institute of Technology</p>
+        <div class="divider"></div>
+        <p class="tagline">Engineering Tomorrow's Leaders</p>
+    </div>
+
+    <div class="form-section">
+        <h2>Student Feedback</h2>
+        <form id="registrationForm">
+            <div class="input-box">
+                <input type="text" id="name" placeholder="Student Name">
+            </div>
+            <div class="input-box">
+                <input type="text" id="email" placeholder="Email ID">
+            </div>
+            <div class="input-box">
+                <input type="text" id="mobile" placeholder="Mobile Number">
+            </div>
+
+            <div class="input-box">
+                <select id="course">
+                    <option value="">Select Department</option>
+                    <option value="CS">Computer Science</option>
+                    <option value="AI">AI & Machine Learning</option>
+                    <option value="IT">Information Technology</option>
+                    <option value="ME">Mechanical Engineering</option>
+                </select>
+            </div>
+
+            <div class="gender-box">
+                <label>Gender</label>
+                <div class="checkbox-wrap">
+                    <label><input type="radio" name="gender" value="Male"> Male</label>
+                    <label><input type="radio" name="gender" value="Female"> Female</label>
+                </div>
+            </div>
+
+            <div class="input-box">
+                <textarea id="feedback" class="feedback-textarea" rows="2" placeholder="Feedback Comments (Min 10 words)"></textarea>
+            </div>
+
+            <div class="button-group">
+                <button type="submit" class="btn-register">Submit</button>
+                <button type="reset" class="btn-reset">Reset</button>
+            </div>
+            <p id="errorArea"></p>
+        </form>
+    </div>
+</div>
+
+<div id="successModal" class="modal-overlay">
+    <div class="modal-card">
+        <div class="success-check">✔</div>
+        <h3>Submission Successful!</h3>
+        <p>Thank you for your feedback, <strong id="userDisplay"></strong>.</p>
+        <button onclick="closeModal()" class="btn-done">Close</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
